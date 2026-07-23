@@ -1,0 +1,1014 @@
+{
+  "project": {
+    "name": "spring-rest-sakila",
+    "purpose": "This REST API service provides access to the [Sakila database](https://dev.mysql.com/doc/sakila/en/), which is a sample database provided by MySQL for learning and testing purposes. The Sakila database models a DVD rental store company, includes data about films, actors, customers, rentals, and more.",
+    "functionality_summary": "Monolithic Spring Boot REST API over the MySQL Sakila DVD rental schema. Provides CRUD and query endpoints for actors, films, customers, rentals, payments, staff, stores, locations, and sales reports under /api/v1.",
+    "tech_stack": [
+      "Java 17",
+      "Spring Boot (Web, Data JPA, HATEOAS, Security, Actuator)",
+      "MySQL / Sakila sample database",
+      "Querydsl",
+      "MapStruct",
+      "Lombok",
+      "Gradle"
+    ],
+    "architecture_pattern": "Layered modular monolith (package-by-feature services)"
+  },
+  "modules": [
+    {
+      "name": "auth",
+      "description": "Bounded context package under com.example.app.services.auth",
+      "key_packages": [
+        "com.example.app.services.auth"
+      ]
+    },
+    {
+      "name": "catalog",
+      "description": "Bounded context package under com.example.app.services.catalog",
+      "key_packages": [
+        "com.example.app.services.catalog"
+      ]
+    },
+    {
+      "name": "customer",
+      "description": "Bounded context package under com.example.app.services.customer",
+      "key_packages": [
+        "com.example.app.services.customer"
+      ]
+    },
+    {
+      "name": "location",
+      "description": "Bounded context package under com.example.app.services.location",
+      "key_packages": [
+        "com.example.app.services.location"
+      ]
+    },
+    {
+      "name": "payment",
+      "description": "Bounded context package under com.example.app.services.payment",
+      "key_packages": [
+        "com.example.app.services.payment"
+      ]
+    },
+    {
+      "name": "rental",
+      "description": "Bounded context package under com.example.app.services.rental",
+      "key_packages": [
+        "com.example.app.services.rental"
+      ]
+    },
+    {
+      "name": "staff",
+      "description": "Bounded context package under com.example.app.services.staff",
+      "key_packages": [
+        "com.example.app.services.staff"
+      ]
+    },
+    {
+      "name": "store",
+      "description": "Bounded context package under com.example.app.services.store",
+      "key_packages": [
+        "com.example.app.services.store"
+      ]
+    }
+  ],
+  "api_endpoints": [
+    {
+      "path": "/actors",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/actors/search",
+      "methods": [
+        "POST"
+      ],
+      "controller": "ActorController",
+      "description": "POST handler on ActorController"
+    },
+    {
+      "path": "/actors/{actorId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/actors/{actorId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/actors/{actorId}/films",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/actors/{actorId}/films/{filmId}",
+      "methods": [
+        "GET",
+        "DELETE"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/actors/{actorId}/films/{filmId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "ActorController",
+      "description": "GET handler on ActorController"
+    },
+    {
+      "path": "/customers",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "CustomerController",
+      "description": "GET handler on CustomerController"
+    },
+    {
+      "path": "/customers/{customerId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "CustomerController",
+      "description": "GET handler on CustomerController"
+    },
+    {
+      "path": "/customers/{customerId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "CustomerController",
+      "description": "GET handler on CustomerController"
+    },
+    {
+      "path": "/customers/{customerId}/payments",
+      "methods": [
+        "GET"
+      ],
+      "controller": "CustomerController",
+      "description": "GET handler on CustomerController"
+    },
+    {
+      "path": "/customers/{customerId}/rentals",
+      "methods": [
+        "GET"
+      ],
+      "controller": "CustomerController",
+      "description": "GET handler on CustomerController"
+    },
+    {
+      "path": "/films",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "FilmController",
+      "description": "GET handler on FilmController"
+    },
+    {
+      "path": "/films/{filmId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "FilmController",
+      "description": "GET handler on FilmController"
+    },
+    {
+      "path": "/films/{filmId}/actors",
+      "methods": [
+        "GET"
+      ],
+      "controller": "FilmController",
+      "description": "GET handler on FilmController"
+    },
+    {
+      "path": "/films/{filmId}/actors/{actorId}",
+      "methods": [
+        "GET"
+      ],
+      "controller": "FilmController",
+      "description": "GET handler on FilmController"
+    },
+    {
+      "path": "/films/{filmId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "FilmController",
+      "description": "GET handler on FilmController"
+    },
+    {
+      "path": "/location/addresses",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "LocationController",
+      "description": "GET handler on LocationController"
+    },
+    {
+      "path": "/location/addresses/{addressId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "LocationController",
+      "description": "GET handler on LocationController"
+    },
+    {
+      "path": "/location/addresses/{addressId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "LocationController",
+      "description": "GET handler on LocationController"
+    },
+    {
+      "path": "/location/cities",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "LocationController",
+      "description": "GET handler on LocationController"
+    },
+    {
+      "path": "/location/cities/{cityId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "LocationController",
+      "description": "GET handler on LocationController"
+    },
+    {
+      "path": "/login",
+      "methods": [
+        "POST"
+      ],
+      "controller": "LoginController",
+      "description": "POST handler on LoginController"
+    },
+    {
+      "path": "/payments",
+      "methods": [
+        "GET"
+      ],
+      "controller": "PaymentController",
+      "description": "GET handler on PaymentController"
+    },
+    {
+      "path": "/payments/{paymentId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "PaymentController",
+      "description": "GET handler on PaymentController"
+    },
+    {
+      "path": "/payments/{paymentId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "PaymentController",
+      "description": "GET handler on PaymentController"
+    },
+    {
+      "path": "/rentals",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "RentalController",
+      "description": "GET handler on RentalController"
+    },
+    {
+      "path": "/rentals/return",
+      "methods": [
+        "PUT"
+      ],
+      "controller": "RentalController",
+      "description": "PUT handler on RentalController"
+    },
+    {
+      "path": "/rentals/{rentalId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "RentalController",
+      "description": "GET handler on RentalController"
+    },
+    {
+      "path": "/reports/sales/categories",
+      "methods": [
+        "GET"
+      ],
+      "controller": "ReportController",
+      "description": "GET handler on ReportController"
+    },
+    {
+      "path": "/reports/sales/stores",
+      "methods": [
+        "GET"
+      ],
+      "controller": "ReportController",
+      "description": "GET handler on ReportController"
+    },
+    {
+      "path": "/staffs",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "StaffController",
+      "description": "GET handler on StaffController"
+    },
+    {
+      "path": "/staffs/{staffId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "StaffController",
+      "description": "GET handler on StaffController"
+    },
+    {
+      "path": "/staffs/{staffId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "StaffController",
+      "description": "GET handler on StaffController"
+    },
+    {
+      "path": "/stores",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "controller": "StoreController",
+      "description": "GET handler on StoreController"
+    },
+    {
+      "path": "/stores/{storeId}",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "StoreController",
+      "description": "GET handler on StoreController"
+    },
+    {
+      "path": "/stores/{storeId}/details",
+      "methods": [
+        "GET"
+      ],
+      "controller": "StoreController",
+      "description": "GET handler on StoreController"
+    },
+    {
+      "path": "/stores/{storeId}/staffs",
+      "methods": [
+        "GET"
+      ],
+      "controller": "StoreController",
+      "description": "GET handler on StoreController"
+    },
+    {
+      "path": "/stores/{storeId}/staffs/{staffId}",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "controller": "StoreController",
+      "description": "GET handler on StoreController"
+    }
+  ],
+  "classes_and_methods": [
+    {
+      "file_path": "src/main/java/com/example/app/services/auth/controller/LoginController.java",
+      "class_name": "LoginController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /login resources.",
+      "methods": [
+        {
+          "name": "POST /login",
+          "signature": "@Mapping /login",
+          "description": "REST endpoint mapped on LoginController",
+          "http_mapping": "/login",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/catalog/controller/ActorController.java",
+      "class_name": "ActorController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /actors resources.",
+      "methods": [
+        {
+          "name": "GET /actors",
+          "signature": "@Mapping /actors",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors",
+          "security_notes": null
+        },
+        {
+          "name": "GET /actors/{actorId}",
+          "signature": "@Mapping /actors/{actorId}",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /actors/{actorId}/details",
+          "signature": "@Mapping /actors/{actorId}/details",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "GET /actors/{actorId}/films",
+          "signature": "@Mapping /actors/{actorId}/films",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/films",
+          "security_notes": null
+        },
+        {
+          "name": "GET /actors/{actorId}/films/{filmId}",
+          "signature": "@Mapping /actors/{actorId}/films/{filmId}",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/films/{filmId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /actors/{actorId}/films/{filmId}/details",
+          "signature": "@Mapping /actors/{actorId}/films/{filmId}/details",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/films/{filmId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "POST /actors",
+          "signature": "@Mapping /actors",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors",
+          "security_notes": null
+        },
+        {
+          "name": "POST /actors/{actorId}/films",
+          "signature": "@Mapping /actors/{actorId}/films",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/films",
+          "security_notes": null
+        },
+        {
+          "name": "POST /actors/search",
+          "signature": "@Mapping /actors/search",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/search",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /actors/{actorId}",
+          "signature": "@Mapping /actors/{actorId}",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /actors/{actorId}",
+          "signature": "@Mapping /actors/{actorId}",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /actors/{actorId}/films/{filmId}",
+          "signature": "@Mapping /actors/{actorId}/films/{filmId}",
+          "description": "REST endpoint mapped on ActorController",
+          "http_mapping": "/actors/{actorId}/films/{filmId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/catalog/controller/FilmController.java",
+      "class_name": "FilmController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /films resources.",
+      "methods": [
+        {
+          "name": "GET /films",
+          "signature": "@Mapping /films",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films",
+          "security_notes": null
+        },
+        {
+          "name": "GET /films/{filmId}",
+          "signature": "@Mapping /films/{filmId}",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /films/{filmId}/actors",
+          "signature": "@Mapping /films/{filmId}/actors",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}/actors",
+          "security_notes": null
+        },
+        {
+          "name": "GET /films/{filmId}/actors/{actorId}",
+          "signature": "@Mapping /films/{filmId}/actors/{actorId}",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}/actors/{actorId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /films/{filmId}/details",
+          "signature": "@Mapping /films/{filmId}/details",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "POST /films",
+          "signature": "@Mapping /films",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /films/{filmId}",
+          "signature": "@Mapping /films/{filmId}",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /films/{filmId}",
+          "signature": "@Mapping /films/{filmId}",
+          "description": "REST endpoint mapped on FilmController",
+          "http_mapping": "/films/{filmId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/customer/controller/CustomerController.java",
+      "class_name": "CustomerController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /customers resources.",
+      "methods": [
+        {
+          "name": "GET /customers",
+          "signature": "@Mapping /customers",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers",
+          "security_notes": null
+        },
+        {
+          "name": "GET /customers/{customerId}",
+          "signature": "@Mapping /customers/{customerId}",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /customers/{customerId}/details",
+          "signature": "@Mapping /customers/{customerId}/details",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "GET /customers/{customerId}/payments",
+          "signature": "@Mapping /customers/{customerId}/payments",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}/payments",
+          "security_notes": null
+        },
+        {
+          "name": "GET /customers/{customerId}/rentals",
+          "signature": "@Mapping /customers/{customerId}/rentals",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}/rentals",
+          "security_notes": null
+        },
+        {
+          "name": "POST /customers",
+          "signature": "@Mapping /customers",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /customers/{customerId}",
+          "signature": "@Mapping /customers/{customerId}",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /customers/{customerId}",
+          "signature": "@Mapping /customers/{customerId}",
+          "description": "REST endpoint mapped on CustomerController",
+          "http_mapping": "/customers/{customerId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/location/controller/LocationController.java",
+      "class_name": "LocationController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /location resources.",
+      "methods": [
+        {
+          "name": "GET /location/addresses",
+          "signature": "@Mapping /location/addresses",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses",
+          "security_notes": null
+        },
+        {
+          "name": "GET /location/addresses/{addressId}",
+          "signature": "@Mapping /location/addresses/{addressId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses/{addressId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /location/addresses/{addressId}/details",
+          "signature": "@Mapping /location/addresses/{addressId}/details",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses/{addressId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "GET /location/cities",
+          "signature": "@Mapping /location/cities",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/cities",
+          "security_notes": null
+        },
+        {
+          "name": "GET /location/cities/{cityId}",
+          "signature": "@Mapping /location/cities/{cityId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/cities/{cityId}",
+          "security_notes": null
+        },
+        {
+          "name": "POST /location/addresses",
+          "signature": "@Mapping /location/addresses",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses",
+          "security_notes": null
+        },
+        {
+          "name": "POST /location/cities",
+          "signature": "@Mapping /location/cities",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/cities",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /location/addresses/{addressId}",
+          "signature": "@Mapping /location/addresses/{addressId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses/{addressId}",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /location/cities/{cityId}",
+          "signature": "@Mapping /location/cities/{cityId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/cities/{cityId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /location/addresses/{addressId}",
+          "signature": "@Mapping /location/addresses/{addressId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/addresses/{addressId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /location/cities/{cityId}",
+          "signature": "@Mapping /location/cities/{cityId}",
+          "description": "REST endpoint mapped on LocationController",
+          "http_mapping": "/location/cities/{cityId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/payment/controller/PaymentController.java",
+      "class_name": "PaymentController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /payments resources.",
+      "methods": [
+        {
+          "name": "GET /payments",
+          "signature": "@Mapping /payments",
+          "description": "REST endpoint mapped on PaymentController",
+          "http_mapping": "/payments",
+          "security_notes": null
+        },
+        {
+          "name": "GET /payments/{paymentId}",
+          "signature": "@Mapping /payments/{paymentId}",
+          "description": "REST endpoint mapped on PaymentController",
+          "http_mapping": "/payments/{paymentId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /payments/{paymentId}/details",
+          "signature": "@Mapping /payments/{paymentId}/details",
+          "description": "REST endpoint mapped on PaymentController",
+          "http_mapping": "/payments/{paymentId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /payments/{paymentId}",
+          "signature": "@Mapping /payments/{paymentId}",
+          "description": "REST endpoint mapped on PaymentController",
+          "http_mapping": "/payments/{paymentId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /payments/{paymentId}",
+          "signature": "@Mapping /payments/{paymentId}",
+          "description": "REST endpoint mapped on PaymentController",
+          "http_mapping": "/payments/{paymentId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/rental/controller/RentalController.java",
+      "class_name": "RentalController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /rentals resources.",
+      "methods": [
+        {
+          "name": "GET /rentals",
+          "signature": "@Mapping /rentals",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals",
+          "security_notes": null
+        },
+        {
+          "name": "GET /rentals/{rentalId}",
+          "signature": "@Mapping /rentals/{rentalId}",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals/{rentalId}",
+          "security_notes": null
+        },
+        {
+          "name": "POST /rentals",
+          "signature": "@Mapping /rentals",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /rentals/{rentalId}",
+          "signature": "@Mapping /rentals/{rentalId}",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals/{rentalId}",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /rentals/return",
+          "signature": "@Mapping /rentals/return",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals/return",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /rentals/{rentalId}",
+          "signature": "@Mapping /rentals/{rentalId}",
+          "description": "REST endpoint mapped on RentalController",
+          "http_mapping": "/rentals/{rentalId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/staff/controller/StaffController.java",
+      "class_name": "StaffController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /staffs resources.",
+      "methods": [
+        {
+          "name": "GET /staffs",
+          "signature": "@Mapping /staffs",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs",
+          "security_notes": null
+        },
+        {
+          "name": "GET /staffs/{staffId}",
+          "signature": "@Mapping /staffs/{staffId}",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs/{staffId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /staffs/{staffId}/details",
+          "signature": "@Mapping /staffs/{staffId}/details",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs/{staffId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "POST /staffs",
+          "signature": "@Mapping /staffs",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /staffs/{staffId}",
+          "signature": "@Mapping /staffs/{staffId}",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs/{staffId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /staffs/{staffId}",
+          "signature": "@Mapping /staffs/{staffId}",
+          "description": "REST endpoint mapped on StaffController",
+          "http_mapping": "/staffs/{staffId}",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/store/controller/ReportController.java",
+      "class_name": "ReportController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /reports resources.",
+      "methods": [
+        {
+          "name": "GET /reports/sales/categories",
+          "signature": "@Mapping /reports/sales/categories",
+          "description": "REST endpoint mapped on ReportController",
+          "http_mapping": "/reports/sales/categories",
+          "security_notes": null
+        },
+        {
+          "name": "GET /reports/sales/stores",
+          "signature": "@Mapping /reports/sales/stores",
+          "description": "REST endpoint mapped on ReportController",
+          "http_mapping": "/reports/sales/stores",
+          "security_notes": null
+        }
+      ]
+    },
+    {
+      "file_path": "src/main/java/com/example/app/services/store/controller/StoreController.java",
+      "class_name": "StoreController",
+      "kind": "controller",
+      "summary": "Spring REST controller exposing /stores resources.",
+      "methods": [
+        {
+          "name": "GET /stores",
+          "signature": "@Mapping /stores",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores",
+          "security_notes": null
+        },
+        {
+          "name": "GET /stores/{storeId}",
+          "signature": "@Mapping /stores/{storeId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /stores/{storeId}/staffs",
+          "signature": "@Mapping /stores/{storeId}/staffs",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/staffs",
+          "security_notes": null
+        },
+        {
+          "name": "GET /stores/{storeId}/staffs/{staffId}",
+          "signature": "@Mapping /stores/{storeId}/staffs/{staffId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/staffs/{staffId}",
+          "security_notes": null
+        },
+        {
+          "name": "GET /stores/{storeId}/details",
+          "signature": "@Mapping /stores/{storeId}/details",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/details",
+          "security_notes": null
+        },
+        {
+          "name": "POST /stores",
+          "signature": "@Mapping /stores",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores",
+          "security_notes": null
+        },
+        {
+          "name": "POST /stores/{storeId}/staffs/{staffId}",
+          "signature": "@Mapping /stores/{storeId}/staffs/{staffId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/staffs/{staffId}",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /stores/{storeId}",
+          "signature": "@Mapping /stores/{storeId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}",
+          "security_notes": null
+        },
+        {
+          "name": "PUT /stores/{storeId}/staffs/{staffId}",
+          "signature": "@Mapping /stores/{storeId}/staffs/{staffId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/staffs/{staffId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /stores/{storeId}",
+          "signature": "@Mapping /stores/{storeId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}",
+          "security_notes": null
+        },
+        {
+          "name": "DELETE /stores/{storeId}/staffs/{staffId}",
+          "signature": "@Mapping /stores/{storeId}/staffs/{staffId}",
+          "description": "REST endpoint mapped on StoreController",
+          "http_mapping": "/stores/{storeId}/staffs/{staffId}",
+          "security_notes": null
+        }
+      ]
+    }
+  ],
+  "complexity": {
+    "total_files_analyzed": 198,
+    "total_lines_of_code": 10452,
+    "java_source_files": 188,
+    "approximate_public_methods": 667,
+    "cyclomatic_complexity_notes": "No automated cyclomatic analysis run in offline mode; complexity is moderate with many thin controllers delegating to services and Querydsl-backed repositories.",
+    "noteworthy_aspects": [
+      "Layered architecture: controller → service → repository with DTOs and MapStruct mappers.",
+      "Spring HATEOAS assemblers enrich REST responses with hypermedia links.",
+      "Custom Querydsl repository implementations for complex queries.",
+      "Spring Security with role-based @Secured annotations on endpoints.",
+      "Spring REST Docs, OpenAPI, and Postman artifacts generated from tests.",
+      "Largest source files by line count include src/main/java/com/example/app/services/catalog/domain/dto/FilmDto.java (379 lines)."
+    ]
+  },
+  "metadata": {
+    "analyzed_at": "2026-07-23T00:58:50.683527+00:00",
+    "codebase_path": "D:\\client info\\Brian Kabuye\\test project\\spring-rest-sakila",
+    "llm_model": "offline-static",
+    "chunks_processed": 8,
+    "token_budget_per_chunk": 12000
+  }
+}
